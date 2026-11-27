@@ -18,3 +18,19 @@ Best viewed on a phone, with sound on.
 | Pelli (Shubh Muhurtham) | Sat, 19 Dec 2026 · 4:28 AM (Night) |
 
 With love and blessings, the **Thandrangi & Karri** families.
+
+---
+
+### For developers
+
+Built like the engagement invite: **Vite + React 19 + TypeScript**, plain CSS, deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
+
+```bash
+npm install
+npm run dev        # local preview at http://localhost:5173  (add ?skip to jump past the intro)
+npm run build      # production build in dist/
+```
+
+- Text, dates, venue, photos and the car sprite: `src/config.ts`
+- Road shape and milestone positions: `src/lib/road.ts`
+- Watercolor illustrations are pre-rendered WebP files in `public/art/` (`npm run art` regenerates them from `art/art-source.html`; needs Chrome and `puppeteer-core`).

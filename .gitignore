@@ -1,5 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.local
 sources/
 gemini_ref_code.html
 dbg_test.html
 *.backup.html
-assets/car.png
+public/assets/car.png
