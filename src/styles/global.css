@@ -541,3 +541,27 @@ sup.ord { font-size: .5em; line-height: 0; vertical-align: super; margin-left: .
 .directions__minor small { font-size: 2.6cqw !important; }
 .stop--wide h3 { font-size: 6.2cqw; max-width: 40cqw; }
 .stop--wide .stop__when.date { font-size: 2.7cqw; }
+
+/* =========================================================
+   COUPLE NAMES · one simple serif with a gold infinity, everywhere
+   ========================================================= */
+.couple-names { display: flex; align-items: center; justify-content: center; gap: .42em; margin: 0; font-family: 'Playfair Display', serif; font-weight: 500; line-height: 1.15; white-space: nowrap; }
+.couple-names__infinity { width: 1.45em; height: .72em; flex: none; overflow: visible; }
+.cover__names { font-size: 8.6cqw; color: #f1d9a0; padding: 0; text-shadow: 0 0 14px rgba(246, 214, 140, .55), 0 0 30px rgba(240, 190, 100, .3); animation: none; background: none; -webkit-text-fill-color: currentColor; }
+.cover__names::before { content: none; }
+.cover__names .couple-names__infinity { filter: drop-shadow(0 0 4px rgba(246, 214, 140, .6)); }
+.montage__names { font-size: 5.2cqw; color: rgba(246, 230, 194, .95); justify-content: flex-start; }
+.inv-head__names { margin: 2cqw 0 0; font-size: 8.4cqw; color: var(--royal); }
+.paper__names { font-size: 5.6cqw; color: #3d1a12; gap: .5em; }
+
+/* footer credit */
+.credit { margin: 7cqw 0 0; text-align: center; }
+.credit__rule { display: flex; align-items: center; justify-content: center; gap: 2cqw; margin-bottom: 3cqw; }
+.credit__rule i { width: 16cqw; height: 1px; background: linear-gradient(90deg, transparent, var(--foil), transparent); }
+.credit__rule b { width: 1.6cqw; height: 1.6cqw; background: var(--foil); transform: rotate(45deg); }
+.credit__by { margin: 0; font-size: 3.1cqw; letter-spacing: .04em; color: #6b4a3a; }
+.credit__by a { color: var(--royal); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(198, 155, 75, .6); }
+.credit__heart { color: var(--foil); }
+.credit__contact { margin: 1.4cqw 0 0; font-family: 'Lora', serif; font-style: italic; font-size: 2.9cqw; color: #7a5a48; }
+.credit__contact a { color: var(--royal); text-decoration: none; border-bottom: 1px solid rgba(198, 155, 75, .5); font-style: normal; font-family: 'Poppins', sans-serif; font-weight: 500; }
+.inv-head__names span, .paper__names span { font-family: inherit; color: inherit; font-size: inherit; margin: 0; }

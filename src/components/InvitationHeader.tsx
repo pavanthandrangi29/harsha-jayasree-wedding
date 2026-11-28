@@ -1,6 +1,7 @@
 import { CONFIG } from '../config';
 import Countdown from './Countdown';
 import { Namam } from './Ornaments';
+import CoupleNames from './CoupleNames';
 
 export default function InvitationHeader() {
   return (
@@ -8,7 +9,7 @@ export default function InvitationHeader() {
       <Namam className="inv-head__emblem" />
       <p className="inv-head__sri">॥ ఓం నమో వేంకటేశాయ ॥</p>
       <p className="inv-head__invite">With the blessings of elders, the {CONFIG.families} families joyfully invite you to the wedding of</p>
-      <h1 className="inv-head__names">{CONFIG.groom} <span>&amp;</span> {CONFIG.bride}</h1>
+      <CoupleNames as="h1" className="inv-head__names" />
       <p className="inv-head__full">{CONFIG.fullNames}</p>
       <div className="inv-head__date" data-reveal>
         <p className="inv-head__day">Saturday</p>

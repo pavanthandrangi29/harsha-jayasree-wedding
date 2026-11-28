@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { CONFIG } from '../config';
 import { ordinals } from '../lib/text';
+import CoupleNames from './CoupleNames';
 
 /**
  * 5-second black & white montage: overlapping crossfades with Ken Burns motion,
@@ -52,7 +53,7 @@ export default function Montage({ onDone }: { onDone: () => void }) {
       <div className="montage__track"><div className={`montage__progress ${running ? 'is-running' : ''}`} /></div>
       <div className="montage__foot">
         <div>
-          <p className="montage__names">{CONFIG.groom} &amp; {CONFIG.bride}</p>
+          <CoupleNames className="montage__names" />
           <p className="montage__cap">{ordinals(CONFIG.montage[current].caption)}</p>
         </div>
         <div className="montage__right">

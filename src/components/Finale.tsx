@@ -25,6 +25,13 @@ export default function Finale({ toast }: { toast: (msg: string) => void }) {
         Add to Calendar
       </button>
       <p className="finale__blessing" data-reveal>Your presence and blessings will make our celebration complete.<b>{CONFIG.families} Families</b></p>
+      <div className="credit" data-reveal>
+        <div className="credit__rule"><i /><b /><i /></div>
+        <p className="credit__by">Designed with <span className="credit__heart">♥</span> by{' '}
+          <a href={CONFIG.credit.url} target="_blank" rel="noopener noreferrer">{CONFIG.credit.name}</a></p>
+        <p className="credit__contact">Want a website like this?{' '}
+          <a href={CONFIG.credit.url} target="_blank" rel="noopener noreferrer">Contact Pavan →</a></p>
+      </div>
       <Corners which={['bl', 'br']} />
 
       <div className={`sheet-bg ${sheet ? 'is-open' : ''}`} onClick={() => setSheet(false)} />

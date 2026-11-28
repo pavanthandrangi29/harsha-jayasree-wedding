@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { CONFIG } from '../config';
 import { Flourish, Namam } from './Ornaments';
+import CoupleNames from './CoupleNames';
 import Petals, { type PetalsHandle } from './Petals';
 
 const MIN = 24;
@@ -91,7 +92,7 @@ export default function SaveTheDate({ startOpen = false }: { startOpen?: boolean
               <Namam className="paper__emblem" />
               <p className="paper__sri">॥ OM NAMO VENKATESAYA ॥</p>
               <h3 className="paper__muhurtham">Shubh Muhurtham</h3>
-              <p className="paper__names">{CONFIG.groom}<svg className="paper__infinity" viewBox="0 0 24 12" aria-label="and"><path d="M6 10.5C3.5 10.5 1.5 8.6 1.5 6S3.5 1.5 6 1.5c4.5 0 7.5 9 12 9 2.5 0 4.5-1.9 4.5-4.5S20.5 1.5 18 1.5c-4.5 0-7.5 9-12 9Z" fill="none" stroke="url(#gFoil)" strokeWidth="1.5" strokeLinecap="round" /></svg>{CONFIG.bride}</p>
+              <CoupleNames className="paper__names" />
               <p className="paper__month date">December</p>
               <div className="paper__daterow date"><span>Saturday</span><b>19<sup className="ord">th</sup></b><span>4:28 AM</span></div>
               <p className="paper__early">(early morning of 20<sup className="ord">th</sup>)</p>
