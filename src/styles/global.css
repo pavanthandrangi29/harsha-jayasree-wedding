@@ -577,3 +577,4 @@ sup.ord { font-size: .5em; line-height: 0; vertical-align: super; margin-left: .
 .paper__muhurtham { font-size: 6.4cqw; line-height: 1.25; margin-top: 2cqw; }
 .stop--wide h3 { font-size: 5.4cqw; line-height: 1.2; max-width: 44cqw; margin-top: 1cqw; }
 .finale h2 { font-size: 7.6cqw; }
+.paper__muhurtham { font-size: 5cqw; letter-spacing: .02em; }
