@@ -477,8 +477,8 @@ img { max-width: 100%; }
 .walker.is-left .walker__figure { transform: scaleX(-1) rotate(calc(var(--a, 0deg) * .18)); }
 .walker__img { display: block; width: 100%; height: auto; position: relative; z-index: 1; }
 .walker__leg { position: absolute; left: 0; top: 0; width: 100%; height: auto; z-index: 0; }
-.walker__leg--l { transform-origin: 43% 74%; transform: rotate(var(--a, 0deg)); }
-.walker__leg--r { transform-origin: 57% 74%; transform: rotate(calc(var(--a, 0deg) * -1)); }
+.walker__leg--l { transform-origin: 44% 77%; transform: rotate(var(--a, 0deg)); }
+.walker__leg--r { transform-origin: 60% 77%; transform: rotate(calc(var(--a, 0deg) * -1)); }
 .walker--groom .walker__img { filter: drop-shadow(0 3px 2px rgba(60, 30, 10, .18)); }
 
 /* the cover: soft gold glow on the type */
