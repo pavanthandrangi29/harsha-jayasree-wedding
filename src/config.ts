@@ -6,7 +6,7 @@ export const CONFIG = {
   /** Short link shared on WhatsApp (redirects to the live invitation). */
   shareUrl: 'https://tinyurl.com/harsha-jayasree-wedding',
   /** Footer credit. */
-  credit: { name: 'GOAP Digital', phone: '+919705577004', phoneLabel: '97055 77004' },
+  credit: { name: 'GOAP Digital', url: 'https://goapdigital.netlify.app/', phone: '+919705577004' },
   groom: 'Harsha',
   bride: 'Jayasree',
   fullNames: 'Chi. Harsha  ❀  Chi. La. Sou. Jayasree',

@@ -27,9 +27,9 @@ export default function Finale({ toast }: { toast: (msg: string) => void }) {
       <p className="finale__blessing" data-reveal>Your presence and blessings will make our celebration complete.<b>{CONFIG.families} Families</b></p>
       <div className="credit" data-reveal>
         <div className="credit__rule"><i /><b /><i /></div>
-        <p className="credit__by">Designed with <span className="credit__heart">♥</span> by <b>{CONFIG.credit.name}</b></p>
+        <p className="credit__by">Designed with <span className="credit__heart">♥</span> by{" "}<a href={CONFIG.credit.url} target="_blank" rel="noopener noreferrer">{CONFIG.credit.name}</a></p>
         <p className="credit__contact">Want a webpage like this?{' '}
-          <a href={`tel:${CONFIG.credit.phone}`}>Contact Pavan · {CONFIG.credit.phoneLabel}</a></p>
+          <a href={`tel:${CONFIG.credit.phone}`} aria-label="Call Pavan">Contact Pavan →</a></p>
       </div>
       <Corners which={['bl', 'br']} />
 

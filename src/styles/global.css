@@ -566,3 +566,14 @@ sup.ord { font-size: .5em; line-height: 0; vertical-align: super; margin-left: .
 .credit__contact a { color: var(--royal); text-decoration: none; border-bottom: 1px solid rgba(198, 155, 75, .5); font-style: normal; font-family: 'Poppins', sans-serif; font-weight: 500; }
 .inv-head__names span, .paper__names span { font-family: inherit; color: inherit; font-size: inherit; margin: 0; }
 .credit__by b { color: var(--royal); font-weight: 600; }
+
+/* =========================================================
+   HEADINGS · same simple serif as "Harsha ∞ Jayasree"
+   ========================================================= */
+.day-ribbon__kicker, .paper__muhurtham, .stop--wide h3, .finale h2 {
+  font-family: 'Playfair Display', serif; font-weight: 500; letter-spacing: .01em;
+}
+.day-ribbon__kicker { font-size: 6.6cqw; line-height: 1.2; }
+.paper__muhurtham { font-size: 6.4cqw; line-height: 1.25; margin-top: 2cqw; }
+.stop--wide h3 { font-size: 5.4cqw; line-height: 1.2; max-width: 44cqw; margin-top: 1cqw; }
+.finale h2 { font-size: 7.6cqw; }
