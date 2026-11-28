@@ -528,3 +528,16 @@ sup.ord { font-size: .5em; line-height: 0; vertical-align: super; margin-left: .
 .fab--whatsapp { color: #2a9d5c; text-decoration: none; }
 .fab--whatsapp svg { width: 17px; height: 17px; }
 .fab:active, .fab-row .mute:active { transform: scale(.92); }
+
+/* reception card in the heart: smaller two-line script title, larger venue photo */
+.stop--wide h3 { font-size: 7.4cqw; line-height: 1.05; margin: .4cqw auto 0; max-width: 44cqw; }
+.stop--wide .stop__photo { width: 42cqw; }
+/* directions: Minakshi Conventions is the main, full-width button; Akshaya a little smaller */
+.directions__main { padding: 4.6cqw 4cqw; font-size: 4.5cqw; }
+.directions__main svg { width: 6cqw; height: 6cqw; }
+.directions__main small { font-size: 3cqw !important; }
+.directions__minor { width: 86%; margin-left: auto; margin-right: auto; padding: 2.8cqw 3.4cqw; font-size: 3.5cqw; }
+.directions__minor svg { width: 4.4cqw; height: 4.4cqw; }
+.directions__minor small { font-size: 2.6cqw !important; }
+.stop--wide h3 { font-size: 6.2cqw; max-width: 40cqw; }
+.stop--wide .stop__when.date { font-size: 2.7cqw; }

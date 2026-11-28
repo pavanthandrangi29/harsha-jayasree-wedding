@@ -13,11 +13,11 @@ export default function Finale({ toast }: { toast: (msg: string) => void }) {
       <p className="finale__venue" data-reveal><b>{CONFIG.venue.name}</b><br />{CONFIG.venue.city}</p>
       <div id="directions" className="directions" data-reveal>
         <p className="directions__title">Directions</p>
-        <a className="btn btn--primary" href={CONFIG.venue.mapsUrl} target="_blank" rel="noopener noreferrer">
-          {PIN}<span>{CONFIG.venue.name}<small>Wedding · Shubh Muhurtham</small></span>
+        <a className="btn btn--primary directions__main" href={CONFIG.venue.mapsUrl} target="_blank" rel="noopener noreferrer">
+          {PIN}<span>{CONFIG.venue.name}<small>Reception &amp; Wedding Venue · 19<sup className="ord">th</sup> Dec</small></span>
         </a>
-        <a className="btn btn--light" href={CONFIG.hall.mapsUrl} target="_blank" rel="noopener noreferrer">
-          {PIN}<span>{CONFIG.hall.name}, Virat Nagar<small>Haldi Function &amp; Sangeeth · 16<sup className="ord">th</sup> Dec</small></span>
+        <a className="btn btn--light directions__minor" href={CONFIG.hall.mapsUrl} target="_blank" rel="noopener noreferrer">
+          {PIN}<span>{CONFIG.hall.name}<small>Virat Nagar · Haldi &amp; Sangeeth · 16<sup className="ord">th</sup> Dec</small></span>
         </a>
       </div>
       <button className="btn btn--light" data-reveal onClick={() => setSheet(true)}>

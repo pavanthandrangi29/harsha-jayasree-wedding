@@ -75,7 +75,7 @@ export const DAY_EVENTS: WeddingEvent[] = [
   { title: "Thandrangi's Nilayam", tag: 'Bayaluderuta · The groom sets out', te: 'బయలుదేరుట', when: ['Sat, 19 Dec 2026 · 9:15 AM'], start: '2026-12-19T09:15:00+05:30', hours: 1 },
   { title: "Karri's Nilayam", tag: 'The groom arrives for the bride', te: 'కర్రి వారి నిలయం', when: ['Sat, 19 Dec 2026 · Morning'], start: '2026-12-19T09:40:00+05:30', hours: 1 },
   { title: 'Uregimpu', tag: 'The Procession', te: 'ఊరేగింపు', when: ['Sat, 19 Dec 2026 · from 10:00 AM'], place: 'Opp. Alwardas College, Venkatapuram', start: '2026-12-19T10:00:00+05:30', hours: 3 },
-  { title: 'Reception', tag: 'An Evening Celebration', te: 'రిసెప్షన్', when: ['Sat, 19 Dec 2026', '7:00 PM onwards'], place: 'Minakshi Conventions', start: '2026-12-19T19:00:00+05:30', hours: 4 },
+  { title: 'Reception & Wedding Venue', te: 'రిసెప్షన్ · వివాహ వేదిక', when: ['Sat, 19 Dec 2026', '7:00 PM onwards'], place: 'Minakshi Conventions', start: '2026-12-19T19:00:00+05:30', hours: 4 },
 ];
 
 /** The Shubh Muhurtham itself (shown on the cover, scroll and header; also in the calendar file). */
