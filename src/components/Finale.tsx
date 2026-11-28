@@ -32,7 +32,7 @@ export default function Finale({ toast }: { toast: (msg: string) => void }) {
         <h4>Add to Calendar</h4>
         <a className="btn btn--primary" href={googleCalendarUrl()} target="_blank" rel="noopener noreferrer">Google Calendar · Shubh Muhurtham</a>
         <button className="btn btn--light" onClick={() => { downloadIcs(); setSheet(false); toast('Calendar file downloaded 📅'); }}>
-          Apple / Outlook · all 6 events (.ics)
+          Apple / Outlook · all 7 events (.ics)
         </button>
         <button className="sheet__close" onClick={() => setSheet(false)}>Close</button>
       </div>

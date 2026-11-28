@@ -94,7 +94,7 @@ export default function WeddingRoute() {
   }, []);
 
   const [haldi, sangeeth] = WEEK_EVENTS;
-  const [home, karri, uregimpu, pelli] = DAY_EVENTS;
+  const [home, karri, uregimpu, reception] = DAY_EVENTS;
   return (
     <section className="journey" aria-labelledby="journey-title">
       <div className="journey__head" data-reveal>
@@ -136,12 +136,12 @@ export default function WeddingRoute() {
         </div>
         <Stop i={4} x={270} y={1884} top><CardText e={uregimpu} /></Stop>
 
-        {/* Minakshi Conventions — the Shubh Muhurtham, inside the heart */}
+        {/* Minakshi Conventions — the Reception, inside the heart */}
         <img className="journey__finale-scene" src={CONFIG.art('finale-scene')} alt="" decoding="async" style={{ top: pct(2390, H) }} />
         <HeartFrame style={{ left: pct(HEART.x - 128, MAP_W), top: pct(HEART.dip - 57, H), width: pct(256, MAP_W) }} />
         <Stop i={5} x={HEART.x} y={HEART.dip + 14} top wide>
           <img className="stop__photo" src={CONFIG.venuePhoto} alt="Minakshi Conventions" decoding="async" />
-          <CardText e={pelli} pelli />
+          <CardText e={reception} pelli />
         </Stop>
       </Journey>
     </section>
