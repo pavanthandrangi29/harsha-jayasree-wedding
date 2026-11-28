@@ -10,6 +10,7 @@ import InvitationHeader from './components/InvitationHeader';
 import WeddingRoute from './components/WeddingRoute';
 import Finale from './components/Finale';
 import MusicToggle from './components/MusicToggle';
+import WhatsAppShare from './components/WhatsAppShare';
 
 type Stage = 'cover' | 'montage' | 'open';
 const skipIntro = new URLSearchParams(location.search).has('skip');
@@ -67,7 +68,7 @@ export default function App() {
       {(stage === 'cover' || coverLeaving) && <Cover leaving={coverLeaving} onOpen={open} />}
       {stage === 'montage' && <Montage onDone={() => setStage('open')} />}
       {ripple && <span key={ripple.k} className="ripple" style={{ left: ripple.x, top: ripple.y }} onAnimationEnd={() => setRipple(null)} />}
-      {stage === 'open' && <MusicToggle initiallyMuted={skipIntro} />}
+      {stage === 'open' && <div className="fab-row"><WhatsAppShare /><MusicToggle initiallyMuted={skipIntro} /></div>}
       <div className={`toast ${toastMsg ? 'is-shown' : ''}`} role="status">{toastMsg}</div>
     </>
   );

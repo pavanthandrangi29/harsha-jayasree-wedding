@@ -3,6 +3,8 @@ const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
 
 export const CONFIG = {
   families: 'Thandrangi & Karri',
+  /** Short link shared on WhatsApp (redirects to the live invitation). */
+  shareUrl: 'https://tinyurl.com/harsha-jayasree-wedding',
   groom: 'Harsha',
   bride: 'Jayasree',
   fullNames: 'Chi. Harsha  ❀  Chi. La. Sou. Jayasree',
