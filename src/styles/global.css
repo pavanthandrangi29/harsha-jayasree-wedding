@@ -565,3 +565,4 @@ sup.ord { font-size: .5em; line-height: 0; vertical-align: super; margin-left: .
 .credit__contact { margin: 1.4cqw 0 0; font-family: 'Lora', serif; font-style: italic; font-size: 2.9cqw; color: #7a5a48; }
 .credit__contact a { color: var(--royal); text-decoration: none; border-bottom: 1px solid rgba(198, 155, 75, .5); font-style: normal; font-family: 'Poppins', sans-serif; font-weight: 500; }
 .inv-head__names span, .paper__names span { font-family: inherit; color: inherit; font-size: inherit; margin: 0; }
+.credit__by b { color: var(--royal); font-weight: 600; }
