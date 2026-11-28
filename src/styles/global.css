@@ -267,9 +267,6 @@ img { max-width: 100%; }
 .journey__pin.is-visited { color: var(--foil); }
 .journey__pin--pelli, .journey__pin--pelli.is-visited { color: var(--royal); }
 .journey__heart { position: absolute; height: auto; overflow: visible; pointer-events: none; z-index: 2; opacity: 1; transform: none; }
-.journey__heart path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s cubic-bezier(.45, .05, .3, 1); }
-.journey__heart path:first-child { transition-delay: .5s; }
-.journey__heart.is-visible path { stroke-dashoffset: 0; }
 
 .stop { position: absolute; width: 50cqw; text-align: center; z-index: 3; }
 .stop[data-reveal] { transform: translate(-50%, -50%) translateY(5cqw); }
@@ -504,3 +501,19 @@ sup.ord { font-size: .5em; line-height: 0; vertical-align: super; margin-left: .
 .paper__infinity { width: 9cqw; height: 4.5cqw; flex: none; overflow: visible; filter: drop-shadow(0 0 2px rgba(198, 155, 75, .35)); }
 .journey__home--photo { border-radius: 2.6cqw; box-shadow: 0 10px 22px rgba(90, 20, 34, .2), 0 0 0 2px rgba(198, 155, 75, .9); }
 .stop__when .when-note { font-family: 'Lora', serif !important; font-style: italic; font-weight: 400; font-size: 3cqw; letter-spacing: 0; text-transform: none; color: var(--foil-dk); }
+
+/* the Pelli heart frame */
+.heart-frame { position: absolute; height: auto; overflow: visible; pointer-events: none; z-index: 2; opacity: 1 !important; transform: none !important; }
+.heart-frame__line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.6s cubic-bezier(.45, .05, .3, 1); }
+.heart-frame__line--inner { transition-delay: .35s; }
+.heart-frame__wash, .heart-frame__roses, .heart-frame__bead, .heart-frame__charm { opacity: 0; transition: opacity 1.4s ease 1.2s; }
+.heart-frame__roses { transform-box: fill-box; transform-origin: 50% 80%; transform: scale(.6); transition: opacity 1s ease 1.6s, transform 1s cubic-bezier(.3, 1.6, .5, 1) 1.6s; }
+.heart-frame.is-visible .heart-frame__line { stroke-dashoffset: 0; }
+.heart-frame.is-visible .heart-frame__wash, .heart-frame.is-visible .heart-frame__bead, .heart-frame.is-visible .heart-frame__charm { opacity: 1; }
+.heart-frame.is-visible .heart-frame__roses { opacity: 1; transform: none; }
+.stop--wide .stop__photo { width: 36cqw; }
+.stop--wide h3 { font-size: 10cqw; }
+.stop--wide .stop__when.date { font-size: 2.9cqw; }
+.stop--wide .when-note { font-size: 2.8cqw; }
+.stop--wide .stop__photo { width: 34cqw; }
+.stop--wide .when-note { font-size: 2.6cqw; }

@@ -37,7 +37,7 @@ export default function Journey({ height, road: roadD, stops, carState, onFrame,
     const road = sampleRoad(pathRef.current!, stops);
     const stopEls = Array.from(map.querySelectorAll<HTMLElement>('[data-stop]'));
     const pins = Array.from(map.querySelectorAll<SVGUseElement>('.journey__pin'));
-    const heart = map.querySelector<SVGSVGElement>('.journey__heart');
+    const heart = map.querySelector<SVGSVGElement>('.heart-frame');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let mapTop = 0, sc = 1, vh = 0, cw = 0, ch = 0, docH = 0;
     let disp = 0, rot = 0, facing = 1, active = -1, visited = -1, running = false, raf = 0, placed = false, state = '';

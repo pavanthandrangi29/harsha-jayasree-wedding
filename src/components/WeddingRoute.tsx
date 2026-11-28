@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { CONFIG, DAY_EVENTS, WEEK_EVENTS, type WeddingEvent } from '../config';
-import { HEART_D, MAP_W, pct } from '../lib/road';
+import { MAP_W, pct } from '../lib/road';
 import Journey, { type CarState } from './Journey';
 import Walker from './Walker';
+import HeartFrame from './HeartFrame';
 import { ordinals } from '../lib/text';
 
 /**
@@ -20,6 +21,8 @@ const STOPS = [
   { x: 85, y: 1800, dwell: 70 }, { x: 275, y: 2220 },         // Uregimpu, Minakshi Conventions
 ];
 const BANNER_Y = 646;
+/** The Pelli heart: centre x and the y of its top dip (map units). */
+const HEART = { x: 124, dip: 2058 };
 
 /** Walk windows in map units (scroll position): the car waits at the stop meanwhile. */
 const GROOM = { from: 268, to: 120, ground: 964, w: 50, start: 850, end: 1060 };
@@ -135,12 +138,8 @@ export default function WeddingRoute() {
 
         {/* Minakshi Conventions — the Shubh Muhurtham, inside the heart */}
         <img className="journey__finale-scene" src={CONFIG.art('finale-scene')} alt="" decoding="async" style={{ top: pct(2390, H) }} />
-        <svg className="journey__heart" data-reveal viewBox="-115 -118 230 278" aria-hidden="true"
-          style={{ left: pct(108 - 115, MAP_W), top: pct(2228 - 118, H), width: pct(230, MAP_W) }}>
-          <path d={HEART_D} transform="translate(3 3) rotate(2)" pathLength={1} fill="none" stroke="#b23a48" strokeWidth="1.6" strokeLinecap="round" opacity=".45" />
-          <path d={HEART_D} pathLength={1} fill="none" stroke="#b23a48" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <Stop i={5} x={108} y={2088} top wide>
+        <HeartFrame style={{ left: pct(HEART.x - 128, MAP_W), top: pct(HEART.dip - 57, H), width: pct(256, MAP_W) }} />
+        <Stop i={5} x={HEART.x} y={HEART.dip + 14} top wide>
           <img className="stop__photo" src={CONFIG.venuePhoto} alt="Minakshi Conventions" decoding="async" />
           <CardText e={pelli} pelli />
         </Stop>
