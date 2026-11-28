@@ -18,9 +18,9 @@ export const CONFIG = {
   },
   /** Haldi Function & Sangeeth venue. Replace mapsUrl with the exact Google Maps pin link if you have it. */
   hall: {
-    name: 'Akshaya Function Hall',
+    name: 'Akshaya Convention',
     city: 'Virat Nagar, Visakhapatnam',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Akshaya+Function+Hall+Virat+Nagar+Visakhapatnam',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Akshaya+Convention+Virat+Nagar+Visakhapatnam',
   },
   /** Background song, looped seamlessly. Empty = soft generated veena + tanpura. */
   audioUrl: asset('music/padi-padi-leche.mp3'),
@@ -43,8 +43,8 @@ export const CONFIG = {
     aspect: 430 / 556,
     base: 0.912,
   },
-  groomBust: asset('assets/groom.webp'),
-  brideBust: asset('assets/bride.webp'),
+  groomWalk: { body: asset('assets/groom-walk-body.webp'), legL: asset('assets/groom-walk-leg-l.webp'), legR: asset('assets/groom-walk-leg-r.webp') },
+  brideWalk: asset('assets/bride-walk.webp'),
   homeThandrangi: asset('assets/home-thandrangi.webp'),
   venuePhoto: asset('assets/venue-minakshi.webp'),
   art: (name: string) => asset(`art/${name}.webp`),
@@ -60,7 +60,7 @@ export interface WeddingEvent {
   hours: number;
 }
 
-const AKSHAYA = 'Akshaya Function Hall, Virat Nagar';
+const AKSHAYA = 'Akshaya Convention, Virat Nagar';
 
 /** 16 Dec — before the wedding day. */
 export const WEEK_EVENTS: WeddingEvent[] = [

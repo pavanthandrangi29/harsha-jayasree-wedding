@@ -440,3 +440,54 @@ img { max-width: 100%; }
 .directions .btn span { display: flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.25; }
 .directions .btn small { font-size: 2.8cqw; font-weight: 500; opacity: .85; }
 .stop--wide .stop__when { line-height: 1.4; }
+
+/* =========================================================
+   POLISH · compact save-the-date, scroll hint, walkers, glowing cover
+   ========================================================= */
+/* save the date: smaller and higher, no empty band below on phones */
+.std { min-height: auto; }
+.std__inner { padding: 8cqw 0 8cqw; }
+.std__kicker { font-size: 3.3cqw; }
+.std__title { font-size: 8.6cqw; margin-top: .4cqw; }
+.divider { margin: 1.6cqw 0; }
+.std__sub { font-size: 3.7cqw; margin-bottom: 3.6cqw; }
+.scroll { width: 72cqw; }
+.paper__inner { padding: 6cqw 5cqw 6.4cqw; }
+.paper__emblem { width: 11cqw; height: 12.1cqw; }
+.paper__muhurtham { font-size: 8.2cqw; }
+.paper__names { font-size: 5.6cqw; }
+.paper__month { font-size: 4.8cqw; margin: 2.2cqw 0 1.2cqw; }
+.paper__daterow b { font-size: 13.5cqw; }
+.paper__daterow span, .paper__daterow.date span { font-size: 3.1cqw; }
+.paper__year { font-size: 4.1cqw; }
+.paper__lagnam { font-size: 3cqw; }
+.std__after { margin-top: 29cqw; min-height: 12cqw; gap: 2cqw; }
+.std__next { font-size: 3.8cqw; }
+
+/* the tiny scroll hint on the right */
+.std__scrollhint { position: absolute; right: 4.6cqw; bottom: 6cqw; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 1.6cqw; pointer-events: none; opacity: .85; }
+.std__scrollhint-line { position: relative; width: 1px; height: 11cqw; background: linear-gradient(180deg, rgba(198, 155, 75, 0), rgba(198, 155, 75, .7)); overflow: hidden; }
+.std__scrollhint-line::after { content: ""; position: absolute; left: -1.5px; top: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--foil); animation: hintDot 1.8s ease-in-out infinite; }
+.std__scrollhint-text { font-family: 'Cinzel', serif; font-size: 2.2cqw; letter-spacing: .3em; color: var(--foil-dk); writing-mode: vertical-rl; }
+@keyframes hintDot { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(10cqw); opacity: 0; } }
+
+/* full-figure walkers */
+.walker { position: absolute; z-index: 4; pointer-events: none; transform-origin: 50% 100%; will-change: transform, opacity; }
+.walker__figure { position: relative; transform-origin: 50% 100%; transform: rotate(calc(var(--a, 0deg) * .18)); }
+.walker.is-left .walker__figure { transform: scaleX(-1) rotate(calc(var(--a, 0deg) * .18)); }
+.walker__img { display: block; width: 100%; height: auto; position: relative; z-index: 1; }
+.walker__leg { position: absolute; left: 0; top: 0; width: 100%; height: auto; z-index: 0; }
+.walker__leg--l { transform-origin: 43% 74%; transform: rotate(var(--a, 0deg)); }
+.walker__leg--r { transform-origin: 57% 74%; transform: rotate(calc(var(--a, 0deg) * -1)); }
+.walker--groom .walker__img { filter: drop-shadow(0 3px 2px rgba(60, 30, 10, .18)); }
+
+/* the cover: soft gold glow on the type */
+.cover__names { position: relative; isolation: isolate; }
+.cover__names::before {
+  content: attr(data-text); position: absolute; inset: 0; z-index: -1; padding: inherit; pointer-events: none;
+  color: transparent; background: none; -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 14px rgba(246, 214, 140, .75), 0 0 34px rgba(240, 190, 100, .45);
+  will-change: transform;
+}
+.cover__top, .cover__date, .cover__time, .cover__place, .cover__tap, .cover__mono { text-shadow: 0 0 10px rgba(240, 205, 130, .55), 0 0 22px rgba(240, 190, 100, .25); }
+.seal { box-shadow: 0 10px 30px rgba(0, 0, 0, .7), 0 0 30px rgba(246, 214, 140, .45), inset 0 2px 4px rgba(255, 250, 235, .65), inset 0 -4px 8px rgba(74, 53, 18, .65); }

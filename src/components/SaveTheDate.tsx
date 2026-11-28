@@ -117,6 +117,7 @@ export default function SaveTheDate({ startOpen = false }: { startOpen?: boolean
           </div>
         </div>
 
+        <div className="std__scrollhint" aria-hidden="true"><span className="std__scrollhint-line" /><span className="std__scrollhint-text">scroll</span></div>
         <div className="std__after">
           {!opened && <button className="std__tap" onClick={open}>or tap here to unroll</button>}
           <button className="std__next" onClick={() => document.getElementById('invitation')?.scrollIntoView({ behavior: 'smooth' })}>

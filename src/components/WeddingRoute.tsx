@@ -21,8 +21,8 @@ const STOPS = [
 const BANNER_Y = 646;
 
 /** Walk windows in map units (scroll position): the car waits at the stop meanwhile. */
-const GROOM = { from: 258, to: 120, ground: 960, w: 46, start: 850, end: 1060 };
-const BRIDE = { from: 128, to: 288, ground: 1380, w: 36, start: 1270, end: 1480 };
+const GROOM = { from: 258, to: 120, ground: 962, w: 50, start: 850, end: 1060 };
+const BRIDE = { from: 128, to: 288, ground: 1382, w: 44, start: 1270, end: 1480 };
 
 type Scenery = [string, number, number, number, number]; // [art, centre x, ground y, width, height]
 const SCENERY: Scenery[] = [
@@ -71,13 +71,12 @@ export default function WeddingRoute() {
       const t = clamp01((v - w.start) / (w.end - w.start));
       const walking = t > 0 && t < 0.9;
       const dx = (w.to - w.from) * Math.min(1, t / 0.9) * sc;
-      const stride = walking ? Math.sin(t * Math.PI * 9) : 0;
-      const bob = walking ? -Math.abs(stride) * 1.6 * sc : 0;
+      const stride = walking ? Math.sin(t * Math.PI * 10) : 0;
+      const bob = walking ? -Math.abs(stride) * 2.2 * sc : 0;
       const fade = t < 0.9 ? 1 : Math.max(0, 1 - (t - 0.9) / 0.1);     // steps into the car
       el.style.transform = `translate3d(${dx.toFixed(1)}px, ${bob.toFixed(1)}px, 0)`;
       el.style.opacity = t >= 1 ? '0' : fade.toFixed(2);
       el.style.setProperty('--a', `${(stride * 22).toFixed(1)}deg`);
-      el.style.setProperty('--f', stride.toFixed(2));
       el.classList.toggle('is-left', w.to < w.from);
     }
   }, []);
@@ -98,10 +97,6 @@ export default function WeddingRoute() {
         <h2 id="journey-title">The Wedding Journey</h2>
         <p className="te">పెళ్లి ప్రయాణం</p>
         <p className="hint">Scroll slowly and ride along with the couple</p>
-        <p className="journey__note">
-          <svg viewBox="0 0 24 32" aria-hidden="true"><use href="#pin" width="24" height="32" /></svg>
-          Directions to <b>Akshaya Function Hall</b> and <b>Minakshi Conventions</b> are at the bottom of the page
-        </p>
       </div>
 
       <Journey height={H} road={ROAD} stops={STOPS} carState={carState} onFrame={onFrame} heartAt={5}>
@@ -122,12 +117,12 @@ export default function WeddingRoute() {
 
         {/* Thandrangi's Nilayam — the groom walks out and boards the empty car */}
         <img className="journey__home" src={CONFIG.homeThandrangi} alt="Thandrangi's Nilayam" decoding="async" style={place(188, 768, 140)} />
-        <Walker ref={groomRef} who="groom" src={CONFIG.groomBust} style={{ ...place(GROOM.from - GROOM.w / 2, 0, GROOM.w), top: 'auto', bottom: pct(H - GROOM.ground, H) }} />
+        <Walker ref={groomRef} who="groom" style={{ ...place(GROOM.from - GROOM.w / 2, 0, GROOM.w), top: 'auto', bottom: pct(H - GROOM.ground, H) }} />
         <Stop i={2} x={258} y={972} top><CardText e={home} /></Stop>
 
         {/* Karri's Nilayam — the bride joins him */}
         <img className="journey__home" src={CONFIG.art('karri-house')} alt="Karri's Nilayam" decoding="async" style={place(18, 1208, 166)} />
-        <Walker ref={brideRef} who="bride" src={CONFIG.brideBust} style={{ ...place(BRIDE.from - BRIDE.w / 2, 0, BRIDE.w), top: 'auto', bottom: pct(H - BRIDE.ground, H) }} />
+        <Walker ref={brideRef} who="bride" style={{ ...place(BRIDE.from - BRIDE.w / 2, 0, BRIDE.w), top: 'auto', bottom: pct(H - BRIDE.ground, H) }} />
         <Stop i={3} x={102} y={1392} top><CardText e={karri} /></Stop>
 
         {/* Uregimpu — the procession */}

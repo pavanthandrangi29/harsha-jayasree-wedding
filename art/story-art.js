@@ -76,12 +76,22 @@ window.STORY_ART = {
       <rect x="84" y="76" width="4" height="82" fill="#9aa0a7"/>
       <rect x="14" y="76" width="70" height="82" fill="#aeb3b9"/><rect x="14" y="76" width="70" height="20" fill="#000" opacity=".12"/><rect x="40" y="96" width="22" height="30" fill="#8e949b"/><rect x="42" y="98" width="18" height="26" fill="url(#kGlass)" opacity=".8"/>
       <path d="M4 158 H90 L92 176 H2Z" fill="url(#kFloor)"/>${tiles}
-      <g transform="translate(32 126)">
-        <circle cx="4" cy="22" r="5" fill="#222"/><circle cx="4" cy="22" r="2" fill="#9e9e9e"/>
-        <circle cx="30" cy="22" r="5" fill="#222"/><circle cx="30" cy="22" r="2" fill="#9e9e9e"/>
-        <path d="M2 18 C2 10 10 8 18 10 L24 10 L28 4 L31 4 L30 12 L34 18 L30 20 L8 20Z" fill="#c62828"/>
-        <path d="M10 10 H20" stroke="#222" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M28 4 L26 -2 M24 -2 H30" stroke="#444" stroke-width="1.4" stroke-linecap="round"/><circle cx="32" cy="9" r="1.4" fill="#fff59d"/>
+      <g transform="translate(14 136)">
+        <!-- compact SUV (Creta-style) parked in the porch -->
+        <ellipse cx="34" cy="30.5" rx="34" ry="2.4" fill="#000" opacity=".22"/>
+        <path d="M2 26 L2 17 Q2 12.6 7 11.8 L18 10.6 L26.5 3.2 Q28.6 1.4 32 1.4 L51 1.4 Q55 1.4 57.6 4.6 L62.6 10.8 Q67 11.8 67.4 16 L67.6 26 Z" fill="#eceff1" stroke="#5b6168" stroke-width=".9"/>
+        <path d="M2 21 H67.6 V26 H2Z" fill="#3a3f44"/>
+        <path d="M19.6 10.4 L27.4 4.2 Q28.6 3.2 30.4 3.2 L40 3.2 V10.4Z" fill="#2f3b45"/>
+        <path d="M41.6 3.2 H50.6 Q53.4 3.2 55.2 5.4 L59.6 10.4 H41.6Z" fill="#2f3b45"/>
+        <path d="M22 8 L27 4.4" stroke="#fff" stroke-width=".9" opacity=".35"/>
+        <path d="M29 0.6 H53" stroke="#2b2e33" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M40.8 10.4 V21 M24 11 V21" stroke="#9aa0a6" stroke-width=".6"/>
+        <path d="M33 14 h3 M50 14 h3" stroke="#6c7278" stroke-width="1" stroke-linecap="round"/>
+        <path d="M61.6 13.2 L67 14.2 L67 16.4 L61 15.6Z" fill="#dff3ff" stroke="#7a8a96" stroke-width=".5"/>
+        <path d="M2.2 13.6 L5.4 13.2 L5.4 16.6 L2.2 17Z" fill="#c62828"/>
+        <path d="M5 26 A9 9 0 0 1 23 26Z M46 26 A9 9 0 0 1 64 26Z" fill="#1e2226"/>
+        <circle cx="14" cy="26.6" r="6.2" fill="#1f2326"/><circle cx="14" cy="26.6" r="3.4" fill="#b8bec4"/><circle cx="14" cy="26.6" r="1.1" fill="#4a4f55"/>
+        <circle cx="55" cy="26.6" r="6.2" fill="#1f2326"/><circle cx="55" cy="26.6" r="3.4" fill="#b8bec4"/><circle cx="55" cy="26.6" r="1.1" fill="#4a4f55"/>
       </g>
       <rect x="92" y="146" width="56" height="26" fill="#d3d6da"/><rect x="176" y="146" width="62" height="26" fill="#d3d6da"/>
       <rect x="90" y="143" width="60" height="4" fill="#9aa0a7"/><rect x="174" y="143" width="66" height="4" fill="#9aa0a7"/>
