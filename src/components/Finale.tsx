@@ -17,7 +17,7 @@ export default function Finale({ toast }: { toast: (msg: string) => void }) {
           {PIN}<span>{CONFIG.venue.name}<small>Wedding · Shubh Muhurtham</small></span>
         </a>
         <a className="btn btn--light" href={CONFIG.hall.mapsUrl} target="_blank" rel="noopener noreferrer">
-          {PIN}<span>{CONFIG.hall.name}, Virat Nagar<small>Haldi Function &amp; Sangeeth · 16 Dec</small></span>
+          {PIN}<span>{CONFIG.hall.name}, Virat Nagar<small>Haldi Function &amp; Sangeeth · 16<sup className="ord">th</sup> Dec</small></span>
         </a>
       </div>
       <button className="btn btn--light" data-reveal onClick={() => setSheet(true)}>

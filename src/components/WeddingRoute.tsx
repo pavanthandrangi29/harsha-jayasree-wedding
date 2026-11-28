@@ -3,6 +3,7 @@ import { CONFIG, DAY_EVENTS, WEEK_EVENTS, type WeddingEvent } from '../config';
 import { HEART_D, MAP_W, pct } from '../lib/road';
 import Journey, { type CarState } from './Journey';
 import Walker from './Walker';
+import { ordinals } from '../lib/text';
 
 /**
  * One continuous road for the whole celebration:
@@ -21,8 +22,8 @@ const STOPS = [
 const BANNER_Y = 646;
 
 /** Walk windows in map units (scroll position): the car waits at the stop meanwhile. */
-const GROOM = { from: 258, to: 120, ground: 962, w: 50, start: 850, end: 1060 };
-const BRIDE = { from: 128, to: 288, ground: 1382, w: 44, start: 1270, end: 1480 };
+const GROOM = { from: 268, to: 120, ground: 964, w: 50, start: 850, end: 1060 };
+const BRIDE = { from: 100, to: 288, ground: 1382, w: 44, start: 1270, end: 1480 };
 
 type Scenery = [string, number, number, number, number]; // [art, centre x, ground y, width, height]
 const SCENERY: Scenery[] = [
@@ -43,7 +44,7 @@ function CardText({ e, pelli = false, directions = false }: { e: WeddingEvent; p
       {pelli && e.tag && <span className="stop__tag">{e.tag}</span>}
       {e.te && <p className="te">{e.te}</p>}
       {e.place && <p className="stop__place">{e.place}</p>}
-      <p className="stop__when date">{e.when.map((w, k) => <span key={k}>{w}</span>)}</p>
+      <p className="stop__when date">{e.when.map((w, k) => <span key={k} className={w.startsWith('(') ? 'when-note' : undefined}>{ordinals(w)}</span>)}</p>
       {directions && <button className="stop__dir" onClick={toDirections}>Directions at the bottom ↓</button>}
     </>
   );
@@ -111,17 +112,17 @@ export default function WeddingRoute() {
         {/* ── the wedding day ribbon across the road ── */}
         <div className="day-ribbon" data-reveal style={{ top: pct(BANNER_Y, H) }}>
           <p className="day-ribbon__kicker">The Wedding Day</p>
-          <p className="day-ribbon__date date">Saturday · 19 December 2026</p>
+          <p className="day-ribbon__date date">Saturday · 19<sup className="ord">th</sup> December 2026</p>
           <p className="te">పెళ్లి రోజు</p>
         </div>
 
         {/* Thandrangi's Nilayam — the groom walks out and boards the empty car */}
-        <img className="journey__home" src={CONFIG.homeThandrangi} alt="Thandrangi's Nilayam" decoding="async" style={place(188, 768, 140)} />
+        <img className="journey__home journey__home--photo" src={CONFIG.homeThandrangi} alt="Thandrangi's Nilayam" decoding="async" style={place(166, 748, 188)} />
         <Walker ref={groomRef} who="groom" style={{ ...place(GROOM.from - GROOM.w / 2, 0, GROOM.w), top: 'auto', bottom: pct(H - GROOM.ground, H) }} />
         <Stop i={2} x={258} y={972} top><CardText e={home} /></Stop>
 
         {/* Karri's Nilayam — the bride joins him */}
-        <img className="journey__home" src={CONFIG.art('karri-house')} alt="Karri's Nilayam" decoding="async" style={place(18, 1208, 166)} />
+        <img className="journey__home" src={CONFIG.art('karri-house')} alt="Karri's Nilayam" decoding="async" style={place(36, 1198, 132)} />
         <Walker ref={brideRef} who="bride" style={{ ...place(BRIDE.from - BRIDE.w / 2, 0, BRIDE.w), top: 'auto', bottom: pct(H - BRIDE.ground, H) }} />
         <Stop i={3} x={102} y={1392} top><CardText e={karri} /></Stop>
 

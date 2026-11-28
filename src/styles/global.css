@@ -491,3 +491,16 @@ img { max-width: 100%; }
 }
 .cover__top, .cover__date, .cover__time, .cover__place, .cover__tap, .cover__mono { text-shadow: 0 0 10px rgba(240, 205, 130, .55), 0 0 22px rgba(240, 190, 100, .25); }
 .seal { box-shadow: 0 10px 30px rgba(0, 0, 0, .7), 0 0 30px rgba(246, 214, 140, .45), inset 0 2px 4px rgba(255, 250, 235, .65), inset 0 -4px 8px rgba(74, 53, 18, .65); }
+
+/* =========================================================
+   ORDINALS · early-morning note · infinity · dominant groom's home
+   ========================================================= */
+sup.ord { font-size: .5em; line-height: 0; vertical-align: super; margin-left: .06em; letter-spacing: .02em; text-transform: lowercase; font-weight: inherit; }
+.paper__daterow b sup.ord { font-size: .3em; vertical-align: 1.5em; margin-left: .04em; }
+.cover__early { display: inline-block; margin-top: .4cqw; font-size: .92em; letter-spacing: .18em; text-transform: none; font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 3.4cqw; color: rgba(247, 241, 229, .85); }
+.inv-head__early { display: inline-block; margin-top: .6cqw; font-family: 'Lora', serif; font-style: italic; font-weight: 400; font-size: 3.3cqw; color: var(--foil-dk); }
+.paper__early { margin: 1.2cqw 0 0; font-family: 'Lora', serif; font-style: italic; font-size: 3cqw; color: var(--royal); }
+.paper__names { display: flex; align-items: center; justify-content: center; gap: 3.2cqw; letter-spacing: .02em; }
+.paper__infinity { width: 9cqw; height: 4.5cqw; flex: none; overflow: visible; filter: drop-shadow(0 0 2px rgba(198, 155, 75, .35)); }
+.journey__home--photo { border-radius: 2.6cqw; box-shadow: 0 10px 22px rgba(90, 20, 34, .2), 0 0 0 2px rgba(198, 155, 75, .9); }
+.stop__when .when-note { font-family: 'Lora', serif !important; font-style: italic; font-weight: 400; font-size: 3cqw; letter-spacing: 0; text-transform: none; color: var(--foil-dk); }

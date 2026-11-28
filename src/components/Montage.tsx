@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CONFIG } from '../config';
+import { ordinals } from '../lib/text';
 
 /**
  * 5-second black & white montage: overlapping crossfades with Ken Burns motion,
@@ -52,7 +53,7 @@ export default function Montage({ onDone }: { onDone: () => void }) {
       <div className="montage__foot">
         <div>
           <p className="montage__names">{CONFIG.groom} &amp; {CONFIG.bride}</p>
-          <p className="montage__cap">{CONFIG.montage[current].caption}</p>
+          <p className="montage__cap">{ordinals(CONFIG.montage[current].caption)}</p>
         </div>
         <div className="montage__right">
           <span className="montage__count">{`0${current + 1} / 0${n}`}</span>

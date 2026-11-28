@@ -8,7 +8,7 @@ export function googleCalendarUrl() {
     action: 'TEMPLATE',
     text: `${CONFIG.groom} & ${CONFIG.bride} · Pelli (Shubh Muhurtham)`,
     dates: `${fmt(start)}/${fmt(end)}`,
-    details: 'Shubh Muhurtham: Saturday, 19 December 2026 · 4:28 AM (night) — Vrischika Lagnam, Aswini Nakshatram. With love, the Thandrangi & Karri families.',
+    details: 'Shubh Muhurtham: Saturday, 19th December 2026 · 4:28 AM (early morning of 20th) — Vrischika Lagnam, Aswini Nakshatram. With love, the Thandrangi & Karri families.',
     location: `${CONFIG.venue.name}, ${CONFIG.venue.city}`,
   });
   return `https://calendar.google.com/calendar/render?${q}`;

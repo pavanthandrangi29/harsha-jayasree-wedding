@@ -24,7 +24,7 @@ window.STORY_ART = {
     </svg>`;
   },
 
-  /** Karri's Nilayam — realistic two-floor grey house with a covered parking bay on the left. viewBox 0 0 240 190 */
+  /** Karri's Nilayam — realistic two-floor grey house. viewBox 82 0 160 190 */
   karriHouse() {
     const glass = (x, y, w, h) => `
       <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#kGlass)" stroke="#3d4247" stroke-width="1.6"/>
@@ -39,7 +39,7 @@ window.STORY_ART = {
     let pg = ''; for (let x = 153; x <= 170; x += 3.4) pg += `<path d="M${x.toFixed(1)} 152 V172" stroke="#2b2e33" stroke-width="1"/>`;
     let lights = ''; for (let i = 0; i < 18; i++) lights += `<circle cx="${(96 + i * 7.6).toFixed(1)}" cy="${(30.5 + Math.sin(i * 1.7) * .8).toFixed(1)}" r="1.1" fill="${['#ffe082', '#ffab91', '#fff59d'][i % 3]}"/>`;
     let toran = ''; for (let i = 0; i < 8; i++) toran += `<use href="#leafT" x="${(143 + i * 3.6).toFixed(1)}" y="113" width="3.6" height="7"/>`;
-    return `<svg viewBox="0 0 240 190">
+    return `<svg viewBox="82 0 160 190">
       <defs>
         <linearGradient id="kWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9cdd2"/><stop offset="1" stop-color="#a9aeb4"/></linearGradient>
         <linearGradient id="kWall2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3b8be"/><stop offset="1" stop-color="#959ba2"/></linearGradient>
@@ -48,7 +48,7 @@ window.STORY_ART = {
         <linearGradient id="kFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d4ca"/><stop offset="1" stop-color="#c7c1b5"/></linearGradient>
         <radialGradient id="kShadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
       </defs>
-      <ellipse cx="122" cy="178" rx="120" ry="9" fill="url(#kShadow)"/>
+      <ellipse cx="162" cy="178" rx="82" ry="8" fill="url(#kShadow)"/>
       <rect x="194" y="6" width="22" height="18" rx="4" fill="#2b2e33"/><path d="M196 10 H214 M196 15 H214" stroke="#3f444a" stroke-width="1"/><rect x="190" y="22" width="30" height="4" fill="#8e949b"/>
       <rect x="96" y="12" width="40" height="20" fill="url(#kWall2)"/><rect x="94" y="9" width="44" height="4" fill="#80868d"/><rect x="104" y="16" width="10" height="16" fill="#6b4a30"/>
       <rect x="88" y="30" width="146" height="128" fill="url(#kWall)"/>
@@ -71,35 +71,11 @@ window.STORY_ART = {
       ${garland([138, 114], [158, 122], [178, 114], 7, 2.3)}
       <circle cx="140" cy="128" r="2" fill="#fff8dc"/><circle cx="176" cy="128" r="2" fill="#fff8dc"/>
       <rect x="138" y="156" width="40" height="3" fill="#6e747b"/>
-      <rect x="6" y="66" width="84" height="6" fill="#8e949b"/><rect x="6" y="72" width="84" height="4" fill="#000" opacity=".2"/>
-      <rect x="10" y="76" width="4" height="82" fill="#b3b8be"/><rect x="10" y="76" width="1.4" height="82" fill="#fff" opacity=".4"/>
-      <rect x="84" y="76" width="4" height="82" fill="#9aa0a7"/>
-      <rect x="14" y="76" width="70" height="82" fill="#aeb3b9"/><rect x="14" y="76" width="70" height="20" fill="#000" opacity=".12"/><rect x="40" y="96" width="22" height="30" fill="#8e949b"/><rect x="42" y="98" width="18" height="26" fill="url(#kGlass)" opacity=".8"/>
-      <path d="M4 158 H90 L92 176 H2Z" fill="url(#kFloor)"/>${tiles}
-      <g transform="translate(14 136)">
-        <!-- compact SUV (Creta-style) parked in the porch -->
-        <ellipse cx="34" cy="30.5" rx="34" ry="2.4" fill="#000" opacity=".22"/>
-        <path d="M2 26 L2 17 Q2 12.6 7 11.8 L18 10.6 L26.5 3.2 Q28.6 1.4 32 1.4 L51 1.4 Q55 1.4 57.6 4.6 L62.6 10.8 Q67 11.8 67.4 16 L67.6 26 Z" fill="#eceff1" stroke="#5b6168" stroke-width=".9"/>
-        <path d="M2 21 H67.6 V26 H2Z" fill="#3a3f44"/>
-        <path d="M19.6 10.4 L27.4 4.2 Q28.6 3.2 30.4 3.2 L40 3.2 V10.4Z" fill="#2f3b45"/>
-        <path d="M41.6 3.2 H50.6 Q53.4 3.2 55.2 5.4 L59.6 10.4 H41.6Z" fill="#2f3b45"/>
-        <path d="M22 8 L27 4.4" stroke="#fff" stroke-width=".9" opacity=".35"/>
-        <path d="M29 0.6 H53" stroke="#2b2e33" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M40.8 10.4 V21 M24 11 V21" stroke="#9aa0a6" stroke-width=".6"/>
-        <path d="M33 14 h3 M50 14 h3" stroke="#6c7278" stroke-width="1" stroke-linecap="round"/>
-        <path d="M61.6 13.2 L67 14.2 L67 16.4 L61 15.6Z" fill="#dff3ff" stroke="#7a8a96" stroke-width=".5"/>
-        <path d="M2.2 13.6 L5.4 13.2 L5.4 16.6 L2.2 17Z" fill="#c62828"/>
-        <path d="M5 26 A9 9 0 0 1 23 26Z M46 26 A9 9 0 0 1 64 26Z" fill="#1e2226"/>
-        <circle cx="14" cy="26.6" r="6.2" fill="#1f2326"/><circle cx="14" cy="26.6" r="3.4" fill="#b8bec4"/><circle cx="14" cy="26.6" r="1.1" fill="#4a4f55"/>
-        <circle cx="55" cy="26.6" r="6.2" fill="#1f2326"/><circle cx="55" cy="26.6" r="3.4" fill="#b8bec4"/><circle cx="55" cy="26.6" r="1.1" fill="#4a4f55"/>
-      </g>
       <rect x="92" y="146" width="56" height="26" fill="#d3d6da"/><rect x="176" y="146" width="62" height="26" fill="#d3d6da"/>
       <rect x="90" y="143" width="60" height="4" fill="#9aa0a7"/><rect x="174" y="143" width="66" height="4" fill="#9aa0a7"/>
       <rect x="147" y="140" width="5" height="34" fill="#b3b8be"/><rect x="172" y="140" width="5" height="34" fill="#b3b8be"/>
       <rect x="152" y="152" width="20" height="20" fill="none" stroke="#2b2e33" stroke-width="1.2"/>${pg}
-      <rect x="8" y="146" width="80" height="26" fill="none" stroke="#2b2e33" stroke-width="1.4"/>${gate}
-      <path d="M8 158 H88" stroke="#2b2e33" stroke-width="1"/>
-      <rect x="4" y="140" width="5" height="34" fill="#b3b8be"/><rect x="88" y="140" width="5" height="34" fill="#b3b8be"/>
+      <rect x="88" y="140" width="5" height="34" fill="#b3b8be"/>
       ${mg(149.5, 139, 3)}${mg(174.5, 139, 3, true)}
       <rect x="194" y="153" width="34" height="11" rx="1.5" fill="#FFFDF7" stroke="#C69B4B" stroke-width=".9"/>
       <text x="211" y="160.6" text-anchor="middle" font-family="Playfair Display, serif" font-size="5.6" fill="#5A1422">Karri's Nilayam</text>

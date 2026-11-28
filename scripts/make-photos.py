@@ -85,11 +85,13 @@ def watercolor(im, width, seed):
     out.putalpha(ragged_mask(out.size, max(10, out.width // 22), seed))
     return out
 
-home = load('home_thandrangi.jpeg')
+# groom's home: the enhanced photo kept as original as possible (trim some sky and road only)
+home = load('home_thandrangi_v2.png')
 w, h = home.size
-home = home.crop((0, int(h * .2), w, int(h * .86)))        # house + compound wall, no sky wires / road
-watercolor(home, 640, 3).save(OUT + 'home-thandrangi.webp', 'WEBP', quality=86, method=6)
-print('home-thandrangi.webp')
+home = home.crop((0, int(h * .16), w, int(h * .93)))
+home.thumbnail((900, 900), Image.LANCZOS)
+home.save(OUT + 'home-thandrangi.webp', 'WEBP', quality=88, method=6)
+print('home-thandrangi.webp', home.size)
 
 # venue: realistic photo (no watercolor) — careful upscale, gentle sharpening and warmth
 venue = load('minakshi_conventions.png')
