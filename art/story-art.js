@@ -24,41 +24,76 @@ window.STORY_ART = {
     </svg>`;
   },
 
-  /** Karri's Nilayam: a two-floor grey house dressed for the wedding. viewBox 0 0 200 176 */
+  /** Karri's Nilayam — realistic two-floor grey house with a covered parking bay on the left. viewBox 0 0 240 190 */
   karriHouse() {
-    const win = (x, y, w, h) => `
-      <rect x="${x - 3}" y="${y - 5}" width="${w + 6}" height="4" rx="1" fill="#8b8e94"/>
-      <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#5b6f7c" stroke="#6d7076" stroke-width="2"/>
-      <rect x="${x + 2}" y="${y + 2}" width="${w - 4}" height="${h - 4}" fill="#9cc3d4" opacity=".75"/>
-      <path d="M${x + w / 2} ${y} V${y + h} M${x} ${y + h / 2} H${x + w}" stroke="#6d7076" stroke-width="1.4"/>`;
-    let rail = ''; for (let x = 44; x <= 156; x += 6) rail += `<path d="M${x} 66 V80" stroke="#e9eaec" stroke-width="1.6"/>`;
-    let grill = ''; for (let x = 86; x <= 114; x += 4) grill += `<path d="M${x} 146 V168" stroke="#2f3236" stroke-width="1.2"/>`;
-    let toran = ''; for (let i = 0; i < 7; i++) toran += `<use href="#leafT" x="${88 + i * 4}" y="94" width="4" height="8"/>`;
-    let lights = ''; for (let i = 0; i < 12; i++) lights += `<circle cx="${f1(36 + i * 11.6)}" cy="${f1(27 + Math.sin(i * 1.3) * 1.2)}" r="1.4" fill="${['#ffd54f', '#ff8a65', '#fff59d'][i % 3]}"/>`;
-    return `<svg viewBox="0 0 200 176">
-      <defs><linearGradient id="gWall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".18"/><stop offset=".6" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".08"/></linearGradient></defs>
-      ${ground(100, 172, 96)}
-      <rect x="30" y="20" width="140" height="122" fill="#b9bcc1"/>
-      <rect x="30" y="20" width="140" height="122" fill="url(#gWall)"/>
-      <rect x="26" y="14" width="148" height="8" rx="1" fill="#9a9da3"/>
-      <path d="M26 14 H174" stroke="#7d8086" stroke-width="1"/>${lights}
-      <rect x="22" y="80" width="156" height="5" fill="#9a9da3"/>
-      <path d="M40 66 H160" stroke="#e9eaec" stroke-width="2"/>${rail}
-      ${win(44, 36, 26, 24)}${win(130, 36, 26, 24)}
-      <rect x="86" y="34" width="28" height="32" fill="#7b5236" stroke="#6d7076" stroke-width="2"/><path d="M100 34 V66" stroke="#5a3a24" stroke-width="1.2"/>
-      ${win(44, 98, 26, 24)}${win(130, 98, 26, 24)}
-      <rect x="88" y="100" width="24" height="42" fill="#8a5a36" stroke="#5a3a24" stroke-width="1.6"/>
-      <path d="M100 100 V142" stroke="#5a3a24" stroke-width="1.2"/><circle cx="97" cy="122" r="1" fill="#f4c430"/><circle cx="103" cy="122" r="1" fill="#f4c430"/>
-      <path d="M84 96 H116" stroke="#7a4a1e" stroke-width="1.2"/>${toran}
-      ${garland([84, 97], [100, 106], [116, 97], 6, 2.2)}
-      <rect x="10" y="140" width="76" height="28" fill="#cfd1d5" stroke="#a3a6ab" stroke-width="1"/><rect x="114" y="140" width="76" height="28" fill="#cfd1d5" stroke="#a3a6ab" stroke-width="1"/>
-      <rect x="8" y="137" width="80" height="5" fill="#a3a6ab"/><rect x="112" y="137" width="80" height="5" fill="#a3a6ab"/>
-      <rect x="84" y="134" width="6" height="36" fill="#9a9da3"/><rect x="110" y="134" width="6" height="36" fill="#9a9da3"/>
-      <rect x="86" y="146" width="28" height="22" fill="none" stroke="#2f3236" stroke-width="1.4"/>${grill}
-      ${mg(87, 133, 3.4)}${mg(113, 133, 3.4, true)}
-      ${u('bush', 14, 126, 30, 15)}${u('bush', 156, 126, 30, 15)}
-      <rect x="40" y="148" width="30" height="9" rx="1.5" fill="#FFFDF7" stroke="#C69B4B" stroke-width=".8"/>
-      <text x="55" y="154.6" text-anchor="middle" font-family="Playfair Display, serif" font-size="5.2" fill="#5A1422">Karri's Nilayam</text>
+    const glass = (x, y, w, h) => `
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#kGlass)" stroke="#3d4247" stroke-width="1.6"/>
+      <path d="M${x + w / 2} ${y} V${y + h}" stroke="#3d4247" stroke-width="1.2"/>
+      <path d="M${x + 3} ${y + h - 3} L${x + w * .45} ${y + 3}" stroke="#fff" stroke-width="2.4" opacity=".28"/>
+      <path d="M${x + w * .55} ${y + h - 3} L${x + w - 3} ${y + h * .35}" stroke="#fff" stroke-width="1.4" opacity=".2"/>`;
+    const sunshade = (x, y, w) => `<rect x="${x - 4}" y="${y}" width="${w + 8}" height="4" fill="#8e949b"/><rect x="${x - 4}" y="${y + 4}" width="${w + 8}" height="3" fill="#000" opacity=".12"/>`;
+    let rail = ''; for (let x = 104; x <= 214; x += 5) rail += `<path d="M${x} 86 V100" stroke="#cfd3d7" stroke-width="1.2"/>`;
+    let tiles = ''; for (let x = 12; x < 84; x += 9) tiles += `<path d="M${x} 158 L${x - 6} 174" stroke="#b9b4aa" stroke-width=".7"/>`;
+    for (let y = 162; y < 174; y += 5) tiles += `<path d="M4 ${y} H90" stroke="#b9b4aa" stroke-width=".6"/>`;
+    let gate = ''; for (let x = 12; x <= 84; x += 4) gate += `<path d="M${x} 146 V172" stroke="#2b2e33" stroke-width="1.1"/>`;
+    let pg = ''; for (let x = 153; x <= 170; x += 3.4) pg += `<path d="M${x.toFixed(1)} 152 V172" stroke="#2b2e33" stroke-width="1"/>`;
+    let lights = ''; for (let i = 0; i < 18; i++) lights += `<circle cx="${(96 + i * 7.6).toFixed(1)}" cy="${(30.5 + Math.sin(i * 1.7) * .8).toFixed(1)}" r="1.1" fill="${['#ffe082', '#ffab91', '#fff59d'][i % 3]}"/>`;
+    let toran = ''; for (let i = 0; i < 8; i++) toran += `<use href="#leafT" x="${(143 + i * 3.6).toFixed(1)}" y="113" width="3.6" height="7"/>`;
+    return `<svg viewBox="0 0 240 190">
+      <defs>
+        <linearGradient id="kWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9cdd2"/><stop offset="1" stop-color="#a9aeb4"/></linearGradient>
+        <linearGradient id="kWall2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3b8be"/><stop offset="1" stop-color="#959ba2"/></linearGradient>
+        <linearGradient id="kGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5c7486"/><stop offset=".55" stop-color="#3e5466"/><stop offset="1" stop-color="#2c3d4b"/></linearGradient>
+        <linearGradient id="kWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4226"/><stop offset=".5" stop-color="#8a5a36"/><stop offset="1" stop-color="#5e391f"/></linearGradient>
+        <linearGradient id="kFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d4ca"/><stop offset="1" stop-color="#c7c1b5"/></linearGradient>
+        <radialGradient id="kShadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="122" cy="178" rx="120" ry="9" fill="url(#kShadow)"/>
+      <rect x="194" y="6" width="22" height="18" rx="4" fill="#2b2e33"/><path d="M196 10 H214 M196 15 H214" stroke="#3f444a" stroke-width="1"/><rect x="190" y="22" width="30" height="4" fill="#8e949b"/>
+      <rect x="96" y="12" width="40" height="20" fill="url(#kWall2)"/><rect x="94" y="9" width="44" height="4" fill="#80868d"/><rect x="104" y="16" width="10" height="16" fill="#6b4a30"/>
+      <rect x="88" y="30" width="146" height="128" fill="url(#kWall)"/>
+      <rect x="86" y="26" width="150" height="6" fill="#8e949b"/><path d="M86 32 H236" stroke="#000" stroke-opacity=".15" stroke-width="2"/>${lights}
+      <rect x="98" y="40" width="122" height="46" fill="url(#kWall2)"/>
+      ${sunshade(110, 42, 40)}${glass(112, 50, 36, 30)}
+      ${sunshade(166, 42, 40)}${glass(168, 50, 36, 30)}
+      <rect x="96" y="86" width="130" height="5" fill="#7d838a"/><rect x="96" y="91" width="130" height="3" fill="#000" opacity=".15"/>
+      <path d="M100 86 H222" stroke="#d6dade" stroke-width="1.6"/>${rail}<path d="M100 100 H222" stroke="#d6dade" stroke-width="2"/>
+      <rect x="100" y="100" width="122" height="2" fill="#7d838a"/>
+      <circle cx="108" cy="82" r="3.4" fill="#4caf50"/><rect x="105.5" y="83" width="5" height="4" fill="#a1683a"/>
+      <circle cx="216" cy="82" r="3.4" fill="#66bb6a"/><rect x="213.5" y="83" width="5" height="4" fill="#a1683a"/>
+      ${sunshade(100, 108, 34)}${glass(102, 116, 30, 28)}
+      ${sunshade(186, 108, 34)}${glass(188, 116, 30, 28)}
+      <rect x="138" y="112" width="40" height="46" fill="#7d838a"/>
+      <rect x="142" y="118" width="32" height="40" fill="url(#kWood)" stroke="#3d2716" stroke-width="1.2"/>
+      <path d="M158 118 V158 M146 124 H154 M162 124 H170 M146 140 H154 M162 140 H170" stroke="#3d2716" stroke-width=".9"/>
+      <circle cx="155" cy="139" r="1" fill="#f4c430"/><circle cx="161" cy="139" r="1" fill="#f4c430"/>
+      <path d="M140 113 H176" stroke="#7a4a1e" stroke-width="1"/>${toran}
+      ${garland([138, 114], [158, 122], [178, 114], 7, 2.3)}
+      <circle cx="140" cy="128" r="2" fill="#fff8dc"/><circle cx="176" cy="128" r="2" fill="#fff8dc"/>
+      <rect x="138" y="156" width="40" height="3" fill="#6e747b"/>
+      <rect x="6" y="66" width="84" height="6" fill="#8e949b"/><rect x="6" y="72" width="84" height="4" fill="#000" opacity=".2"/>
+      <rect x="10" y="76" width="4" height="82" fill="#b3b8be"/><rect x="10" y="76" width="1.4" height="82" fill="#fff" opacity=".4"/>
+      <rect x="84" y="76" width="4" height="82" fill="#9aa0a7"/>
+      <rect x="14" y="76" width="70" height="82" fill="#aeb3b9"/><rect x="14" y="76" width="70" height="20" fill="#000" opacity=".12"/><rect x="40" y="96" width="22" height="30" fill="#8e949b"/><rect x="42" y="98" width="18" height="26" fill="url(#kGlass)" opacity=".8"/>
+      <path d="M4 158 H90 L92 176 H2Z" fill="url(#kFloor)"/>${tiles}
+      <g transform="translate(32 126)">
+        <circle cx="4" cy="22" r="5" fill="#222"/><circle cx="4" cy="22" r="2" fill="#9e9e9e"/>
+        <circle cx="30" cy="22" r="5" fill="#222"/><circle cx="30" cy="22" r="2" fill="#9e9e9e"/>
+        <path d="M2 18 C2 10 10 8 18 10 L24 10 L28 4 L31 4 L30 12 L34 18 L30 20 L8 20Z" fill="#c62828"/>
+        <path d="M10 10 H20" stroke="#222" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M28 4 L26 -2 M24 -2 H30" stroke="#444" stroke-width="1.4" stroke-linecap="round"/><circle cx="32" cy="9" r="1.4" fill="#fff59d"/>
+      </g>
+      <rect x="92" y="146" width="56" height="26" fill="#d3d6da"/><rect x="176" y="146" width="62" height="26" fill="#d3d6da"/>
+      <rect x="90" y="143" width="60" height="4" fill="#9aa0a7"/><rect x="174" y="143" width="66" height="4" fill="#9aa0a7"/>
+      <rect x="147" y="140" width="5" height="34" fill="#b3b8be"/><rect x="172" y="140" width="5" height="34" fill="#b3b8be"/>
+      <rect x="152" y="152" width="20" height="20" fill="none" stroke="#2b2e33" stroke-width="1.2"/>${pg}
+      <rect x="8" y="146" width="80" height="26" fill="none" stroke="#2b2e33" stroke-width="1.4"/>${gate}
+      <path d="M8 158 H88" stroke="#2b2e33" stroke-width="1"/>
+      <rect x="4" y="140" width="5" height="34" fill="#b3b8be"/><rect x="88" y="140" width="5" height="34" fill="#b3b8be"/>
+      ${mg(149.5, 139, 3)}${mg(174.5, 139, 3, true)}
+      <rect x="194" y="153" width="34" height="11" rx="1.5" fill="#FFFDF7" stroke="#C69B4B" stroke-width=".9"/>
+      <text x="211" y="160.6" text-anchor="middle" font-family="Playfair Display, serif" font-size="5.6" fill="#5A1422">Karri's Nilayam</text>
+      ${u('bush', 100, 136, 22, 11)}${u('bush', 212, 136, 22, 11)}
     </svg>`;
   },
 

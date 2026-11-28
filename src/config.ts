@@ -16,6 +16,12 @@ export const CONFIG = {
     city: 'Vepagunta, Visakhapatnam',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Minakshi+Conventions+Vepagunta+Visakhapatnam',
   },
+  /** Haldi Function & Sangeeth venue. Replace mapsUrl with the exact Google Maps pin link if you have it. */
+  hall: {
+    name: 'Akshaya Function Hall',
+    city: 'Virat Nagar, Visakhapatnam',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Akshaya+Function+Hall+Virat+Nagar+Visakhapatnam',
+  },
   /** Background song, looped seamlessly. Empty = soft generated veena + tanpura. */
   audioUrl: asset('music/padi-padi-leche.mp3'),
   /** Cover photo (shown in black & white). */
@@ -56,16 +62,13 @@ export interface WeddingEvent {
 
 const AKSHAYA = 'Akshaya Function Hall, Virat Nagar';
 
-/** Wedding week (16–18 Dec) — the first journey. */
+/** 16 Dec — before the wedding day. */
 export const WEEK_EVENTS: WeddingEvent[] = [
-  { title: 'Haldi', te: 'పసుపు', when: ['Wed, 16 Dec 2026 · 2:00 PM'], place: AKSHAYA, start: '2026-12-16T14:00:00+05:30', hours: 3 },
+  { title: 'Haldi Function', te: '', when: ['Wed, 16 Dec 2026 · 2:00 PM'], place: AKSHAYA, start: '2026-12-16T14:00:00+05:30', hours: 3 },
   { title: 'Sangeeth', te: 'సంగీత్', when: ['Wed, 16 Dec 2026 · 5:00 PM onwards'], place: AKSHAYA, start: '2026-12-16T17:00:00+05:30', hours: 4 },
-  { title: 'Pellirata', te: 'పెండ్లిరాట', when: ['Thu, 17 Dec 2026 · 9:05 AM'], start: '2026-12-17T09:05:00+05:30', hours: 1 },
-  { title: 'Pellikoduku & Pellikuthuru', te: 'పెండ్లికుమారుడు · పెండ్లికుమార్తె', when: ['Thu, 17 Dec 2026 · 9:45 AM'], start: '2026-12-17T09:45:00+05:30', hours: 2 },
-  { title: 'Pradhanam', te: 'ప్రధానం', when: ['Fri, 18 Dec 2026 · 6:45 PM'], start: '2026-12-18T18:45:00+05:30', hours: 3 },
 ];
 
-/** The wedding day (19 Dec) — the second journey. */
+/** The wedding day (19 Dec). */
 export const DAY_EVENTS: WeddingEvent[] = [
   { title: "Thandrangi's Nilayam", tag: 'Bayaluderuta · The groom sets out', te: 'బయలుదేరుట', when: ['Sat, 19 Dec 2026 · 9:15 AM'], start: '2026-12-19T09:15:00+05:30', hours: 1 },
   { title: "Karri's Nilayam", tag: 'The groom arrives for the bride', te: 'కర్రి వారి నిలయం', when: ['Sat, 19 Dec 2026 · Morning'], start: '2026-12-19T09:40:00+05:30', hours: 1 },

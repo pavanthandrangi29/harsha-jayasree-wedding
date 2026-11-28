@@ -91,6 +91,12 @@ home = home.crop((0, int(h * .2), w, int(h * .86)))        # house + compound wa
 watercolor(home, 640, 3).save(OUT + 'home-thandrangi.webp', 'WEBP', quality=86, method=6)
 print('home-thandrangi.webp')
 
+# venue: realistic photo (no watercolor) — careful upscale, gentle sharpening and warmth
 venue = load('minakshi_conventions.png')
-watercolor(venue, 760, 9).save(OUT + 'venue-minakshi.webp', 'WEBP', quality=86, method=6)
-print('venue-minakshi.webp')
+v = venue.resize((venue.width * 2, venue.height * 2), Image.LANCZOS)
+v = v.filter(ImageFilter.UnsharpMask(radius=2.2, percent=90, threshold=2))
+v = ImageEnhance.Contrast(v).enhance(1.06)
+v = ImageEnhance.Color(v).enhance(1.05)
+v = ImageChops.multiply(v, Image.new('RGB', v.size, (255, 249, 240)))
+v.save(OUT + 'venue-minakshi.webp', 'WEBP', quality=90, method=6)
+print('venue-minakshi.webp', v.size)

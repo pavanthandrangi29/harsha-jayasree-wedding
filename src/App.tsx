@@ -7,7 +7,7 @@ import Cover from './components/Cover';
 import Montage from './components/Montage';
 import SaveTheDate from './components/SaveTheDate';
 import InvitationHeader from './components/InvitationHeader';
-import { WeddingDay, WeddingWeek } from './components/WeddingJourneys';
+import WeddingRoute from './components/WeddingRoute';
 import Finale from './components/Finale';
 import MusicToggle from './components/MusicToggle';
 
@@ -59,8 +59,7 @@ export default function App() {
           <div className="parchment__frame" />
           <Corners which={['tl', 'tr']} />
           <InvitationHeader />
-          <WeddingWeek />
-          <WeddingDay />
+          <WeddingRoute />
           <Finale toast={toast} />
         </div>
       </div>

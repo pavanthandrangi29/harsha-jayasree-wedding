@@ -52,13 +52,13 @@ const pieces = await page.evaluate(() => {
   });
   // wedding-day story art
   const story = window.STORY_ART;
-  const add = (name, svg, W, shadow = true, k = .06) => {
+  const add = (name, svg, W, shadow = true, k = .06, watercolor = true) => {
     const vb = svg.match(/viewBox="([^"]+)"/)[1]; const body = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
     const [x, y, w, h] = pad(vb, k);
-    out.push({ name, w: W, h: Math.round(W * h / w), svg: `<svg xmlns="${NS}" viewBox="${x} ${y} ${w} ${h}">${shadow ? '<g filter="url(#ds)">' : '<g>'}<g filter="url(#wc)">${body}</g></g></svg>` });
+    out.push({ name, w: W, h: Math.round(W * h / w), svg: `<svg xmlns="${NS}" viewBox="${x} ${y} ${w} ${h}">${shadow ? '<g filter="url(#ds)">' : '<g>'}<g ${watercolor ? 'filter="url(#wc)"' : ''}>${body}</g></g></svg>` });
   };
   add('stop-haldi', story.haldi(), 520, true, .08);
-  add('karri-house', story.karriHouse(), 620);
+  add('karri-house', story.karriHouse(), 760, true, .05, false);
   add('hedge', story.hedge(), 640, false, .02);
   [1, 2, 3].forEach((k) => add(`dancer-${k}`, story.dancer(k), 170));
   add('horse-cart', story.horseCart(), 560);
