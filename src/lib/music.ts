@@ -5,7 +5,6 @@ import { CONFIG } from '../config';
  * veena + tanpura melody in Mohanam raga. Must be started from a tap.
  */
 class Music {
-  private el: HTMLAudioElement | null = null;
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
   private started = false;
@@ -14,26 +13,43 @@ class Music {
   start() {
     if (this.started) return;
     this.started = true;
-    if (CONFIG.audioUrl) {
-      this.el = new Audio(CONFIG.audioUrl);
-      this.el.loop = true;
-      this.el.volume = 0.6;
-      this.el.play().catch(() => {});
-    } else {
-      this.synth();
-    }
+    const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AC) return;
+    // created inside the tap, so iOS/Android allow sound
+    const ctx = (this.ctx = new AC());
+    const master = (this.master = ctx.createGain());
+    master.gain.value = 0;
+    master.connect(ctx.destination);
+    if (!CONFIG.audioUrl) { this.synth(); return; }
+    fetch(CONFIG.audioUrl)
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); })
+      .then((b) => ctx.decodeAudioData(b))
+      .then((buf) => {
+        // loop the decoded audio itself: no gap between repeats, trimmed of the mp3's silent edges
+        const data = buf.getChannelData(0), th = 0.002;
+        let a = 0, z = data.length - 1;
+        while (a < z && Math.abs(data[a]) < th) a++;
+        while (z > a && Math.abs(data[z]) < th) z--;
+        const src = ctx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        src.loopStart = a / buf.sampleRate; src.loopEnd = (z + 1) / buf.sampleRate;
+        src.connect(master);
+        src.start(0, src.loopStart);
+        master.gain.setValueAtTime(0, ctx.currentTime);
+        master.gain.linearRampToValueAtTime(this.muted ? 0 : 0.85, ctx.currentTime + 1.5);
+      })
+      .catch(() => this.synth());
   }
 
   toggle(): boolean {
     this.muted = !this.muted;
-    if (this.el) this.el.muted = this.muted;
     if (this.ctx && this.master) {
       if (this.muted) {
         this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.15);
         setTimeout(() => this.muted && this.ctx?.suspend(), 600);
       } else {
         this.ctx.resume();
-        this.master.gain.setTargetAtTime(0.2, this.ctx.currentTime, 0.3);
+        this.master.gain.setTargetAtTime(CONFIG.audioUrl ? 0.85 : 0.2, this.ctx.currentTime, 0.3);
       }
     }
     if (!this.started && !this.muted) this.start();
@@ -42,17 +58,12 @@ class Music {
 
   pauseForHidden(hidden: boolean) {
     if (this.muted) return;
-    if (this.el) { if (hidden) this.el.pause(); else this.el.play().catch(() => {}); }
     if (this.ctx) { if (hidden) this.ctx.suspend(); else this.ctx.resume(); }
   }
 
   private synth() {
-    const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AC) return;
-    const ctx = (this.ctx = new AC());
-    const master = (this.master = ctx.createGain());
-    master.gain.value = 0;
-    master.connect(ctx.destination);
+    const ctx = this.ctx, master = this.master;
+    if (!ctx || !master) return;
     master.gain.linearRampToValueAtTime(0.2, ctx.currentTime + 4);
 
     // gentle echo for space

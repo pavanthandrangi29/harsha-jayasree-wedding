@@ -12,7 +12,7 @@ export default function InvitationHeader() {
       <p className="inv-head__full">{CONFIG.fullNames}</p>
       <div className="inv-head__date" data-reveal>
         <p className="inv-head__day">Saturday</p>
-        <p className="inv-head__big">19 December 2026</p>
+        <p className="inv-head__big date">19 December 2026</p>
         <p className="inv-head__time">4:28 AM (Night) · Shubh Muhurtham</p>
       </div>
       <p className="inv-head__panch" data-reveal>Vrischika Lagnam · Aswini Nakshatram<br />Margasira Masam · Parabhava Nama Samvatsaram</p>

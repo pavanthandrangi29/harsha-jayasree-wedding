@@ -345,3 +345,56 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .cover__photo, .gold-foil, .tassel, .seal__halo, .montage__leak, .pull-hint { animation: none !important; }
 }
+
+/* =========================================================
+   DATES · Cinzel (lining numerals, royal capitals) everywhere a date appears
+   ========================================================= */
+.date { font-family: 'Cinzel', 'Playfair Display', serif !important; font-variant-numeric: lining-nums; }
+.cover__date.date { font-weight: 500; letter-spacing: .14em; padding-left: .14em; font-size: 5.6cqw; }
+.inv-head__big.date { font-weight: 600; font-size: 7.6cqw; letter-spacing: .02em; }
+.paper__daterow.date span { font-family: 'Cinzel', serif; font-weight: 600; font-size: 3.4cqw; }
+.paper__daterow.date b { font-family: 'Cinzel', serif; font-weight: 700; }
+.paper__month.date { font-weight: 500; letter-spacing: .12em; }
+.paper__year.date { font-weight: 600; }
+.stop__when.date { font-weight: 600; font-size: 3.2cqw; letter-spacing: .02em; }
+
+/* =========================================================
+   WEDDING-DAY STORY
+   ========================================================= */
+.day-divider { position: relative; z-index: 2; text-align: center; padding: 10cqw 8cqw 6cqw; }
+.day-divider__line { display: block; width: 40%; height: 1px; margin: 0 auto; background: linear-gradient(90deg, transparent, var(--foil), transparent); }
+.day-divider__kicker { margin: 4cqw 0 0; font-family: 'Great Vibes', cursive; font-size: 9cqw; color: var(--royal); }
+.day-divider h2 { margin: 1cqw 0 0; font-size: 4.6cqw; color: var(--ink); letter-spacing: .04em; }
+.day-divider .te { margin: 1cqw 0 4cqw; font-size: 3.8cqw; color: var(--royal); }
+.stop--top[data-reveal] { transform: translate(-50%, 0) translateY(5cqw); }
+.stop--top[data-reveal].is-visible { transform: translate(-50%, 0); }
+.stop--wide { width: 56cqw; }
+.stop__place { margin: .4cqw 0 0; font-family: 'Lora', serif; font-style: italic; font-size: 3.2cqw; line-height: 1.35; color: #4f3426; }
+.stop__photo { display: block; width: 46cqw; height: auto; margin: 0 auto 1cqw; }
+.stop--wide h3 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 11cqw; line-height: 1; margin-top: 0; }
+.stop--wide .stop__when { color: var(--royal); }
+.journey__home { position: absolute; height: auto; z-index: 2; pointer-events: none; }
+.journey__hedge { position: absolute; height: auto; z-index: 4; pointer-events: none; }
+.walker { position: absolute; height: auto; z-index: 3; pointer-events: none; transform-origin: 50% 100%; will-change: transform, opacity; }
+.car__flip { position: relative; }
+.car__img { display: block; width: 100%; height: auto; transition: opacity .25s ease; }
+.car__img--groom, .car__img--empty { position: absolute; left: 0; top: 0; opacity: 0; }
+.car[data-state='groom'] .car__img--couple, .car[data-state='empty'] .car__img--couple { opacity: 0; }
+.car[data-state='groom'] .car__img--groom, .car[data-state='empty'] .car__img--empty { opacity: 1; }
+.dance-troupe .horse-cart, .dance-troupe .dancer { position: absolute; height: auto; z-index: 3; pointer-events: none; transform-origin: 50% 100%; }
+.dancer { animation: dance .55s ease-in-out infinite alternate; animation-play-state: paused; }
+.dancer--1 { animation-delay: -.2s; animation-duration: .6s; }
+.dancer--2 { animation-delay: -.4s; animation-duration: .5s; }
+.horse-cart { animation: cartBob .7s ease-in-out infinite alternate; animation-play-state: paused; }
+.is-playing .dancer, .is-playing .horse-cart { animation-play-state: running; }
+@keyframes dance { from { transform: translateY(0) rotate(-7deg); } to { transform: translateY(-6%) rotate(7deg); } }
+@keyframes cartBob { from { transform: translateY(0); } to { transform: translateY(-1.5%); } }
+@media (prefers-reduced-motion: reduce) { .dancer, .horse-cart { animation: none; } }
+
+/* story polish */
+.stop { width: 46cqw; }
+.stop__when.date { font-size: 3cqw; line-height: 1.5; }
+.stop--wide { width: 50cqw; }
+.stop__photo { width: 40cqw; }
+.stop--wide .stop__place { font-size: 3cqw; }
+.journey--day .journey__map { margin-top: -16cqw; }

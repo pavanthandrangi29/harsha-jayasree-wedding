@@ -92,9 +92,9 @@ export default function SaveTheDate({ startOpen = false }: { startOpen?: boolean
               <p className="paper__sri">॥ OM NAMO VENKATESAYA ॥</p>
               <h3 className="paper__muhurtham">Shubh Muhurtham</h3>
               <p className="paper__names">{CONFIG.groom}<span>&amp;</span>{CONFIG.bride}</p>
-              <p className="paper__month">December</p>
-              <div className="paper__daterow"><span>Saturday</span><b>19</b><span>4:28 AM</span></div>
-              <p className="paper__year">2026</p>
+              <p className="paper__month date">December</p>
+              <div className="paper__daterow date"><span>Saturday</span><b>19</b><span>4:28 AM</span></div>
+              <p className="paper__year date">2026</p>
               <p className="paper__lagnam">Night · Vrischika Lagnam · Aswini Nakshatram</p>
             </div>
           </div>

@@ -16,6 +16,10 @@ export function OrnamentDefs() {
           <stop offset=".6" stopColor="#ffd27a" stopOpacity=".3" />
           <stop offset="1" stopColor="#ffd27a" stopOpacity="0" />
         </radialGradient>
+        <symbol id="pin" viewBox="0 0 24 32">
+          <path d="M12 31 C12 31 2 18.5 2 11 A10 10 0 0 1 22 11 C22 18.5 12 31 12 31Z" fill="currentColor" stroke="#8a6a2e" strokeWidth="1.2" />
+          <circle cx="12" cy="11" r="4.2" fill="#fff" />
+        </symbol>
       </defs>
     </svg>
   );

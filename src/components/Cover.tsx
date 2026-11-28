@@ -14,7 +14,7 @@ export default function Cover({ leaving, onOpen }: { leaving: boolean; onOpen: (
       <p className="cover__top fade-up" style={{ animationDelay: '.2s' }}>The Wedding of</p>
       <div className="cover__bottom">
         <h1 className="cover__names gold-foil fade-up" style={{ animationDelay: '.5s' }}>{CONFIG.groom} &amp; {CONFIG.bride}</h1>
-        <p className="cover__date fade-up" style={{ animationDelay: '.75s' }}>December 19, 2026</p>
+        <p className="cover__date date fade-up" style={{ animationDelay: '.75s' }}>December 19, 2026</p>
         <p className="cover__time fade-up" style={{ animationDelay: '.85s' }}>Shubh Muhurtham · 4:28 AM</p>
         <p className="cover__place fade-up" style={{ animationDelay: '.95s' }}>{CONFIG.venue.name}<br />{CONFIG.venue.city}</p>
         <button className="seal fade-up" style={{ animationDelay: '1.2s' }} onClick={onOpen} aria-label="Open the invitation">

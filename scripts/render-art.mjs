@@ -23,6 +23,7 @@ const page = await browser.newPage();
 await page.setViewport({ width: 1400, height: 1400, deviceScaleFactor: 1 });
 await page.goto(pathToFileURL(resolve(root, 'art/art-source.html')).href + '?skip', { waitUntil: 'networkidle0' });
 await page.evaluate(() => document.fonts.ready);
+await page.addScriptTag({ path: resolve(root, 'art/story-art.js') });
 
 // Build the list of pieces inside the page (the generators live there as globals).
 const pieces = await page.evaluate(() => {
@@ -49,6 +50,18 @@ const pieces = await page.evaluate(() => {
     const W = id === 'bush' ? 240 : 260;
     out.push({ name: id, w: W, h: Math.round(W * h / w), svg: `<svg xmlns="${NS}" viewBox="0 0 ${w} ${h}"><g filter="url(#wc)"><use href="#${id}" width="${w}" height="${h}"/></g></svg>` });
   });
+  // wedding-day story art
+  const story = window.STORY_ART;
+  const add = (name, svg, W, shadow = true, k = .06) => {
+    const vb = svg.match(/viewBox="([^"]+)"/)[1]; const body = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+    const [x, y, w, h] = pad(vb, k);
+    out.push({ name, w: W, h: Math.round(W * h / w), svg: `<svg xmlns="${NS}" viewBox="${x} ${y} ${w} ${h}">${shadow ? '<g filter="url(#ds)">' : '<g>'}<g filter="url(#wc)">${body}</g></g></svg>` });
+  };
+  add('stop-haldi', story.haldi(), 520, true, .08);
+  add('karri-house', story.karriHouse(), 620);
+  add('hedge', story.hedge(), 640, false, .02);
+  [1, 2, 3].forEach((k) => add(`dancer-${k}`, story.dancer(k), 170));
+  add('horse-cart', story.horseCart(), 560);
   // finale scene: floral arch + grass + flowers (road, pins and heart are drawn live by the site)
   const scene = staticMap.cloneNode(true);
   scene.querySelectorAll('path').forEach((p) => { if (p.getAttribute('d')?.startsWith('M180 30') || p.classList.contains('heart') || p.id === 'roadPath') p.remove(); });
