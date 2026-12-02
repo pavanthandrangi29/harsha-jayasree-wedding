@@ -11,6 +11,7 @@ import WeddingRoute from './components/WeddingRoute';
 import Finale from './components/Finale';
 import MusicToggle from './components/MusicToggle';
 import WhatsAppShare from './components/WhatsAppShare';
+import DesktopPanels from './components/DesktopPanels';
 
 type Stage = 'cover' | 'montage' | 'open';
 const skipIntro = new URLSearchParams(location.search).has('skip');
@@ -54,6 +55,7 @@ export default function App() {
   return (
     <>
       <OrnamentDefs />
+      <DesktopPanels visible={stage === 'open'} />
       <div className="page">
         <SaveTheDate startOpen={skipIntro && new URLSearchParams(location.search).has('open')} />
         <div id="invitation" className="parchment">
